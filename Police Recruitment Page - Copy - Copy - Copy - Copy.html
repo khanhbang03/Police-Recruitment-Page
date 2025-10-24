@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Police Recruitment — Apply Now</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#c53030;--muted:#9aa4b2;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:url('./police recruitment 5.png');background-size: 100%;color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .container{width:100%;max-width:1100px;display:grid;grid-template-columns:1fr 420px;gap:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:26px;box-shadow:0 8px 30px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
+
+    .headline{display:flex;align-items:center;gap:14px}
+    .logo{width:64px;height:64px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:20px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:6px 0 18px;color:var(--muted);font-size:14px}
+
+    form .row{display:flex;gap:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+    input[type=text],input[type=email],textarea,select,input[type=number]{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:110px;resize:vertical}
+    .muted{font-size:12px;color:var(--muted)}
+
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .actions{display:flex;gap:12px;align-items:center;margin-top:14px}
+    button.primary{background:linear-gradient(90deg,var(--accent),#ff6b6b);border:none;padding:10px 16px;border-radius:10px;color:white;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(197,48,48,0.24);transition:transform .12s ease}
+    button.primary:active{transform:translateY(1px)}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+
+    .poster{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .poster-card{width:100%;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg,#0b1220,#07101a);padding:12px}
+    .poster-card img{width:100%;height:auto;display:block}
+    .poster-header{display:flex;justify-content:space-between;align-items:center}
+    .badge{background:var(--accent);padding:6px 10px;border-radius:6px;font-weight:700}
+    .stats{display:flex;gap:8px;margin-top:8px}
+    .stat{background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;font-size:13px}
+
+    .notice{margin-top:12px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media (max-width:980px){.container{grid-template-columns:1fr;}.poster{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="headline">
+        <div class="logo">PR</div>
+        <div>
+          <h1>Police Recruitment — Join our service</h1>
+          <p class="lead">We're looking for motivated applicants who want to serve the community. Fill in your details and we'll contact you for the next steps.</p>
+        </div>
+      </div>
+
+      <form id="applyForm" class="mt-6" onsubmit="return false;">
+        <div class="form-grid">
+          <div>
+            <label for="first">First name</label>
+            <input id="first" name="first" type="text" placeholder="Jane" required />
+          </div>
+          <div>
+            <label for="last">Last name</label>
+            <input id="last" name="last" type="text" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:12px">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="18" max="65" placeholder="22" required />
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <label for="address">Address</label>
+          <input id="address" name="address" type="text" placeholder="City, State" />
+        </div>
+
+        <div style="margin-top:12px">
+          <label for="motivation">Why do you want to join?</label>
+          <textarea id="motivation" name="motivation" placeholder="Tell us in a few sentences..." required></textarea>
+          <div class="muted">Max 500 characters</div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="applyBtn">Submit Application</button>
+          <button class="ghost" type="button" id="resetBtn">Reset</button>
+          <div style="margin-left:auto;color:var(--muted);font-size:13px">Estimated response: 1–2 weeks</div>
+        </div>
+
+        <div id="message" class="notice" style="display:none"></div>
+      </form>
+
+      <footer>By applying you agree to the <u>privacy policy</u> and consent to a background check.</footer>
+    </div>
+
+    <div class="poster card poster-card">
+      <div class="poster-header">
+        <div>
+          <div style="font-size:12px;color:var(--muted)">Official Campaign</div>
+          <div style="font-weight:700;font-size:20px">POLICE Recruitment</div>
+        </div>
+        <div class="badge">Now Hiring</div>
+      </div>
+
+      <!-- uses the image you uploaded to the container -->
+      <img src="/mnt/data/539c757a-946a-420a-a1d9-26bc29d5f1bf.png" alt="Recruitment poster" />
+
+      <div class="stats">
+        <div class="stat">Openings: <strong>120</strong></div>
+        <div class="stat">Locations: <strong>Metro & Regional</strong></div>
+      </div>
+
+      <div class="notice">Minimum requirements: 18+ years, good character, Australian residency or valid visa. Learn more on the official site.</div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('applyForm');
+    const msg = document.getElementById('message');
+    const applyBtn = document.getElementById('applyBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function showMessage(text, ok=true){
+      msg.style.display = 'block';
+      msg.style.color = ok ? '#dff4e0' : '#ffd6d6';
+      msg.style.background = ok ? 'rgba(23,70,31,0.12)' : 'rgba(80,20,20,0.08)';
+      msg.innerText = text;
+    }
+
+    applyBtn.addEventListener('click', ()=>{
+      const first = document.getElementById('first').value.trim();
+      const last = document.getElementById('last').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const age = Number(document.getElementById('age').value);
+      const mot = document.getElementById('motivation').value.trim();
+
+      if(!first || !last || !email || !mot){ showMessage('Please fill all required fields.', false); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showMessage('Please enter a valid email address.', false); return; }
+      if(Number.isNaN(age) || age < 18){ showMessage('Applicants must be at least 18 years old.', false); return; }
+      if(mot.length > 500){ showMessage('Motivation is too long — please shorten to 500 characters.', false); return; }
+
+      // Simulate submission
+      applyBtn.disabled = true;
+      applyBtn.innerText = 'Sending...';
+      setTimeout(()=>{
+        applyBtn.disabled = false;
+        applyBtn.innerText = 'Submit Application';
+        showMessage('Thanks, ' + first + '! Your application has been received. We will contact you shortly.');
+        form.reset();
+      }, 900);
+    });
+
+    resetBtn.addEventListener('click', ()=>{ form.reset(); msg.style.display='none'; });
+  </script>
+</body>
+</html>
